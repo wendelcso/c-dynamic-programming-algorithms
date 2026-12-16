@@ -1,31 +1,49 @@
-CXX := g++
-CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -pedantic -Iinclude
-BUILD_DIR := build
+.PHONY: all bdp dp bbt bt bbb bb bgen bexp bmenu menu analysis clean
 
-.PHONY: all clean
+CXX = g++
+CXXFLAGS = -std=c++17 -O2 -Wall -Wextra -pedantic
+INSTANCE ?= data/instances/n1000_w100_v100_r1.txt
 
-all: $(BUILD_DIR)/mochila_dp $(BUILD_DIR)/mochila_bt $(BUILD_DIR)/mochila_bb $(BUILD_DIR)/gerador_instancias $(BUILD_DIR)/run_experiments $(BUILD_DIR)/menu
+all: bdp bbt bbb bgen bexp bmenu
 
-$(BUILD_DIR):
-	mkdir -p $(BUILD_DIR)
+bdp:
+	@mkdir -p bin
+	$(CXX) $(CXXFLAGS) -I./include ./src/algorithms/mochila_dp.cpp -o ./bin/mochila_dp
 
-$(BUILD_DIR)/mochila_dp: src/algorithms/mochila_dp.cpp include/common.hpp | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $< -o $@
+dp: bdp
+	./bin/mochila_dp $(INSTANCE)
 
-$(BUILD_DIR)/mochila_bt: src/algorithms/mochila_bt.cpp include/common.hpp | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $< -o $@
+bbt:
+	@mkdir -p bin
+	$(CXX) $(CXXFLAGS) -I./include ./src/algorithms/mochila_bt.cpp -o ./bin/mochila_bt
 
-$(BUILD_DIR)/mochila_bb: src/algorithms/mochila_bb.cpp include/common.hpp | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $< -o $@
+bt: bbt
+	./bin/mochila_bt $(INSTANCE)
 
-$(BUILD_DIR)/gerador_instancias: src/tools/gerador_instancias.cpp include/common.hpp | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $< -o $@
+bbb:
+	@mkdir -p bin
+	$(CXX) $(CXXFLAGS) -I./include ./src/algorithms/mochila_bb.cpp -o ./bin/mochila_bb
 
-$(BUILD_DIR)/run_experiments: src/tools/run_experiments.cpp include/common.hpp | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $< -o $@
+bb: bbb
+	./bin/mochila_bb $(INSTANCE)
 
-$(BUILD_DIR)/menu: src/tools/menu.cpp | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $< -o $@
+bgen:
+	@mkdir -p bin
+	$(CXX) $(CXXFLAGS) -I./include ./src/tools/gerador_instancias.cpp -o ./bin/gerador_instancias
+
+bexp:
+	@mkdir -p bin
+	$(CXX) $(CXXFLAGS) -I./include ./src/tools/run_experiments.cpp -o ./bin/run_experiments
+
+bmenu:
+	@mkdir -p bin
+	$(CXX) $(CXXFLAGS) ./src/tools/menu.cpp -o ./bin/menu
+
+menu: all
+	./bin/menu
+
+analysis:
+	python3 scripts/full_analysis.py data/results --out-dir reports
 
 clean:
-	rm -rf $(BUILD_DIR)
+	@rm -rf ./bin/*

@@ -38,7 +38,13 @@ c-dynamic-programming-algorithms/
 make
 ```
 
-Para limpar os binarios compilados:
+Atalhos disponiveis no `Makefile` (binarios gerados em `./bin/`):
+
+- `make` / `make all`: compila todos os executaveis (`bdp`, `bbt`, `bbb`, `bgen`, `bexp`, `bmenu`)
+- `make menu`: compila tudo e abre o menu interativo (`./bin/menu`)
+- `make dp`, `make bt`, `make bb`: compila e executa o algoritmo escolhido (aceita `INSTANCE=caminho`)
+- `make analysis`: gera tabelas, graficos e dashboard em `reports/`
+- `make clean`: remove os binarios de `./bin/`
 
 ```bash
 make clean
@@ -59,9 +65,9 @@ A primeira linha contem a capacidade de peso `W` e volume `V`. As linhas seguint
 ## Executaveis
 
 ```bash
-./build/mochila_dp data/instances/n1000_w100_v100_r1.txt
-./build/mochila_bt data/instances/n1000_w100_v100_r1.txt
-./build/mochila_bb data/instances/n1000_w100_v100_r1.txt
+./bin/mochila_dp data/instances/n1000_w100_v100_r1.txt
+./bin/mochila_bt data/instances/n1000_w100_v100_r1.txt
+./bin/mochila_bb data/instances/n1000_w100_v100_r1.txt
 ```
 
 Saida:
@@ -80,7 +86,7 @@ Os itens sao exibidos com indice iniciando em 1.
 Depois de compilar, voce pode abrir um menu no terminal:
 
 ```bash
-./build/menu
+./bin/menu
 ```
 
 Se voce alterar o codigo ou receber uma versao nova do projeto, recompile antes:
@@ -104,26 +110,26 @@ A interface apenas chama os executaveis existentes. Ela nao altera o formato do 
 ## Gerador de instancias
 
 ```bash
-./build/gerador_instancias data/instances/teste.txt 50 100 100 42
+./bin/gerador_instancias data/instances/teste.txt 50 100 100 42
 ```
 
 Parametros:
 
 ```txt
-./build/gerador_instancias <saida.txt> <n> <W> <V> [seed] [peso_item_max] [volume_item_max] [valor_max]
+./bin/gerador_instancias <saida.txt> <n> <W> <V> [seed] [peso_item_max] [volume_item_max] [valor_max]
 ```
 
 ## Experimentos com CSV
 
 ```bash
-./build/run_experiments --n 10,20,30 --w 50,100 --v 50,100 --reps 10 --out data/results/resultados.csv
+./bin/run_experiments --n 10,20,30 --w 50,100 --v 50,100 --reps 10 --out data/results/resultados.csv
 ```
 
 Teste minimo para verificar se o CSV esta sendo criado:
 
 ```bash
 make
-./build/run_experiments --n 5 --w 20 --v 20 --reps 1 --out data/results/teste.csv
+./bin/run_experiments --n 5 --w 20 --v 20 --reps 1 --out data/results/teste.csv
 ls -l data/results
 cat data/results/teste.csv
 ```

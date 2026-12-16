@@ -55,12 +55,12 @@ static int runCommand(const std::string &command) {
     return status;
 }
 
-// Ajusta o diretorio atual para a raiz do projeto quando o menu roda a partir de build.
+// Ajusta o diretorio atual para a raiz do projeto quando o menu roda a partir de bin.
 static void enterProjectRoot(const char *programPath) {
     std::filesystem::path path(programPath);
     if (path.has_parent_path()) {
         path = std::filesystem::absolute(path).parent_path();
-        if (path.filename() == "build") {
+        if (path.filename() == "bin") {
             std::filesystem::current_path(path.parent_path());
         }
     }
@@ -69,9 +69,9 @@ static void enterProjectRoot(const char *programPath) {
 // Converte a opcao numerica do menu no executavel do algoritmo correspondente.
 static std::string algorithmExecutable(int option) {
     switch (option) {
-        case 1: return "./build/mochila_dp";
-        case 2: return "./build/mochila_bt";
-        case 3: return "./build/mochila_bb";
+        case 1: return "./bin/mochila_dp";
+        case 2: return "./bin/mochila_bt";
+        case 3: return "./bin/mochila_bb";
         default: return "";
     }
 }
@@ -87,7 +87,7 @@ static void generateInstance() {
     const int valueMax = readInt("Valor maximo de cada item: ");
     const unsigned seed = std::random_device{}();
 
-    std::string command = "./build/gerador_instancias "
+    std::string command = "./bin/gerador_instancias "
         + quote(path) + " "
         + std::to_string(n) + " "
         + std::to_string(capacityWeight) + " "
@@ -131,7 +131,7 @@ static void runCsvExperiment() {
     const std::string vValues = readText("Volumes maximos V", "50,100");
     const std::string output = readText("CSV de saida", "data/results/resultados.csv");
 
-    std::string command = "./build/run_experiments --n " + quote(nValues)
+    std::string command = "./bin/run_experiments --n " + quote(nValues)
         + " --w " + quote(wValues)
         + " --v " + quote(vValues)
         + " --reps 10"
