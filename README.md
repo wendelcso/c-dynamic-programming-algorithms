@@ -42,7 +42,7 @@ Atalhos disponiveis no `Makefile` (binarios gerados em `./bin/`):
 
 - `make` / `make all`: compila todos os executaveis (`bdp`, `bbt`, `bbb`, `bgen`, `bexp`, `bmenu`)
 - `make menu`: compila tudo e abre o menu interativo (`./bin/menu`)
-- `make dp`, `make bt`, `make bb`: compila e executa o algoritmo escolhido (aceita `INSTANCE=caminho`)
+- `make bdp`, `make bbt`, `make bbb`, `make bgen`, `make bexp`, `make bmenu`: compila cada executavel individualmente
 - `make analysis`: gera tabelas, graficos e dashboard em `reports/`
 - `make clean`: remove os binarios de `./bin/`
 
