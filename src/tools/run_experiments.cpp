@@ -40,7 +40,7 @@ static std::string quote(const std::string &path) {
     return "\"" + path + "\"";
 }
 
-// Ajusta o diretorio atual para a raiz do projeto quando executado a partir de build.
+// Ajusta o diretorio atual para a raiz do projeto quando executado a partir de bin.
 static void enterProjectRoot(const char *programPath) {
     std::filesystem::path path(programPath);
     if (!path.has_parent_path()) {
@@ -48,7 +48,7 @@ static void enterProjectRoot(const char *programPath) {
     }
 
     path = std::filesystem::absolute(path).parent_path();
-    if (path.filename() == "build") {
+    if (path.filename() == "bin") {
         std::filesystem::current_path(path.parent_path());
     }
 }
@@ -228,9 +228,9 @@ int main(int argc, char **argv) {
         }
 
         const std::vector<std::pair<std::string, std::string>> algorithms = {
-            {"dp", "./build/mochila_dp"},
-            {"bt", "./build/mochila_bt"},
-            {"bb", "./build/mochila_bb"},
+            {"dp", "./bin/mochila_dp"},
+            {"bt", "./bin/mochila_bt"},
+            {"bb", "./bin/mochila_bb"},
         };
 
         csv << "n,W,V,rep,instance,algorithm,profit,chosen_items,time_seconds,time_unit,status\n";
