@@ -66,6 +66,7 @@ Alvos disponíveis no `Makefile`:
 | `make bexp` | Compila apenas o executor de experimentos (`./bin/run_experiments`) |
 | `make bmenu` | Compila apenas o menu interativo (`./bin/menu`) |
 | `make menu` | Compila tudo e inicia o menu interativo no terminal (`./bin/menu`) |
+| `make run` | Executa `./bin/menu` se já estiver compilado (exibe erro caso não exista) |
 | `make analysis` | Executa `scripts/full_analysis.py` sobre `data/results` e salva em `reports/` |
 | `make clean` | Remove todos os binários gerados em `./bin/` |
 
@@ -89,10 +90,11 @@ A primeira linha contém a capacidade máxima de peso `W` e de volume `V`. Cada 
 make menu
 ```
 
-Ou diretamente após compilar:
+Ou diretamente após compilar (com `make run` ou `./bin/menu`):
 
 ```bash
-./bin/menu
+make run
+# ou: ./bin/menu
 ```
 
 Opções disponíveis no menu:
